@@ -1,0 +1,101 @@
+openapi: 3.0.3
+info:
+  title: xkcd API
+  description: OpenAPI specification for the xkcd webcomic API
+  version: "1.0.0"
+  contact:
+    url: https://xkcd.com/json.html
+servers:
+  - url: https://xkcd.com
+    description: xkcd production server
+paths:
+  /info.0.json:
+    get:
+      operationId: getLatestComic
+      summary: Get the latest xkcd comic
+      description: Returns metadata for the most recently published xkcd comic
+      responses:
+        "200":
+          description: Successfully retrieved the latest comic
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comic"
+  /{comicId}/info.0.json:
+    get:
+      operationId: getComicById
+      summary: Get a specific xkcd comic by ID
+      description: Returns metadata for a specific xkcd comic by its numeric ID
+      parameters:
+        - name: comicId
+          in: path
+          required: true
+          description: The numeric ID of the comic
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: Successfully retrieved the comic
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comic"
+        "404":
+          description: Comic not found
+components:
+  schemas:
+    Comic:
+      type: object
+      required:
+        - num
+        - title
+        - safe_title
+        - img
+        - alt
+        - year
+        - month
+        - day
+      properties:
+        num:
+          type: integer
+          description: The comic's unique numeric ID
+          example: 2957
+        title:
+          type: string
+          description: The comic's title
+          example: "Nebula Hockey"
+        safe_title:
+          type: string
+          description: A URL-safe version of the title
+          example: "Nebula Hockey"
+        img:
+          type: string
+          format: uri
+          description: URL of the comic image
+          example: "https://imgs.xkcd.com/comics/nebula_hockey.png"
+        alt:
+          type: string
+          description: The comic's alt text (hover text)
+          example: "Eventually we'll have nebula hockey."
+        transcript:
+          type: string
+          description: Transcript of the comic text (if available)
+        link:
+          type: string
+          description: An optional external link associated with the comic
+        news:
+          type: string
+          description: News text associated with the comic
+        year:
+          type: string
+          description: Publication year
+          example: "2024"
+        month:
+          type: string
+          description: Publication month
+          example: "4"
+        day:
+          type: string
+          description: Publication day
+          example: "8"
